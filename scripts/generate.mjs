@@ -342,21 +342,31 @@ async function collect() {
     for (const r of repos) { const k = r.created_at.slice(0, 7); d.perMonth[k] = (d.perMonth[k] ?? 0) + 1; }
     d.repoCount = repos.length;
   } catch (err) { console.warn("repo list unavailable, using snapshot:", err.message); }
+  // The contribution calendar also counts private work (when "Private contributions"
+  // is switched on in the profile settings), unlike the commit search.
   try {
-    const since = start.toISOString().slice(0, 10);
-    const [commits, prs, events] = await Promise.all([
-      gh(`/search/commits?q=author:${USER}+author-date:>=${since}&per_page=100`),
-      gh(`/search/issues?q=author:${USER}+type:pr+created:>=${since}&per_page=1`),
-      gh(`/users/${USER}/events/public?per_page=100`),
-    ]);
-    const recent = events.filter((e) => new Date(e.created_at) >= start);
-    const perRepo = {};
-    for (const c of commits.items ?? []) perRepo[c.repository.full_name] = (perRepo[c.repository.full_name] ?? 0) + 1;
-    for (const e of recent) if (e.type === "PushEvent") perRepo[e.repo.name] = perRepo[e.repo.name] ?? 1;
-    const days = new Set([...(commits.items ?? []).map((c) => c.commit.author.date.slice(0, 10)), ...recent.map((e) => e.created_at.slice(0, 10))]);
-    Object.assign(d, { commits: commits.total_count, prs: prs.total_count, repos: Object.keys(perRepo).length, days: days.size });
-    const top = Object.entries(perRepo).sort((a, b) => b[1] - a[1])[0];
-    if (top) d.lang = (await gh(`/repos/${top[0]}`)).language;
+    if (!process.env.GITHUB_TOKEN) throw new Error("GraphQL needs GITHUB_TOKEN");
+    const query = `query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){
+      totalCommitContributions restrictedContributionsCount totalPullRequestContributions
+      commitContributionsByRepository(maxRepositories:20){repository{primaryLanguage{name}} contributions{totalCount}}
+      contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}`;
+    const res = await fetch("https://api.github.com/graphql", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-readme-generator" },
+      body: JSON.stringify({ query, variables: { login: USER, from: start.toISOString(), to: end.toISOString() } }),
+    });
+    const json = await res.json();
+    const c = json.data?.user?.contributionsCollection;
+    if (!c) throw new Error(JSON.stringify(json.errors ?? res.status));
+    const days = c.contributionCalendar.weeks.flatMap((w) => w.contributionDays).filter((x) => x.contributionCount > 0);
+    const repos = c.commitContributionsByRepository;
+    d.commits = c.totalCommitContributions + c.restrictedContributionsCount;
+    d.prs = c.totalPullRequestContributions;
+    d.repos = repos.length + (c.restrictedContributionsCount > 0 ? 1 : 0);
+    d.reposLabel = c.restrictedContributionsCount > 0 ? `${repos.length} + private` : String(repos.length);
+    d.days = days.length;
+    const top = [...repos].sort((a, b) => b.contributions.totalCount - a.contributions.totalCount)[0];
+    d.lang = top?.repository.primaryLanguage?.name ?? null;
   } catch (err) { console.warn("weekly stats unavailable:", err.message); }
   return d;
 }
@@ -367,8 +377,8 @@ function reportCard(t, s) {
   const W = 460, H = 580;
   const fmt = (dt) => dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "America/Sao_Paulo" });
   const rows = [
-    ["Commits", s.commits, grade(s.commits, [20, 10, 4])],
-    ["Repositories touched", s.repos, grade(s.repos, [4, 2, 1])],
+    ["Contributions", s.commits, grade(s.commits, [20, 10, 4])],
+    ["Repositories touched", s.reposLabel ?? s.repos, grade(s.repos, [4, 2, 1])],
     ["Active days", s.days == null ? null : `${s.days}/7`, grade(s.days, [5, 3, 2])],
     ["Pull requests", s.prs, grade(s.prs, [3, 2, 1])],
   ];
@@ -376,7 +386,7 @@ function reportCard(t, s) {
   const letters = rows.map((r) => r[2]).filter((g) => g !== "—");
   const avg = letters.length ? letters.reduce((a, g) => a + pts[g], 0) / letters.length : null;
   const final = avg == null ? "—" : ["F", "D", "C", "B", "A"][Math.round(avg)];
-  const verdict = avg == null ? "no data this week" : avg >= 3.5 ? "approved with honors" : avg >= 2 ? "approved" : "needs more commits";
+  const verdict = avg == null ? "no data this week" : avg >= 3.5 ? "approved with honors" : avg >= 2 ? "approved" : "exam week";
   const ink = t.pInk;
   const rowSvg = rows.map(([label, value, g], i) => {
     const y = 250 + i * 44;
