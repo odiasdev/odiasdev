@@ -10,8 +10,8 @@
   <text x="48" y="174" class="f" font-size="28" fill="#c6f135">SaaS for sports arenas</text>
   <text x="48" y="216" class="s" font-size="17" fill="#8d9a92">Bookings, courts and the bar tab in one</text><text x="48" y="242" class="s" font-size="17" fill="#8d9a92">place, so the owner sees what is left</text><text x="48" y="268" class="s" font-size="17" fill="#8d9a92">at the end of the month.</text>
   <rect x="48" y="318" width="79.6" height="26" rx="13" fill="none" stroke="#222c26"/><text x="87.8" y="333.5" class="m" font-size="12" fill="#8d9a92" text-anchor="middle">bookings</text><rect x="135.6" y="318" width="65.19999999999999" height="26" rx="13" fill="none" stroke="#222c26"/><text x="168.2" y="333.5" class="m" font-size="12" fill="#8d9a92" text-anchor="middle">courts</text><rect x="208.79999999999998" y="318" width="72.4" height="26" rx="13" fill="none" stroke="#222c26"/><text x="245" y="333.5" class="m" font-size="12" fill="#8d9a92" text-anchor="middle">bar tab</text><rect x="289.2" y="318" width="72.4" height="26" rx="13" fill="none" stroke="#222c26"/><text x="325.4" y="333.5" class="m" font-size="12" fill="#8d9a92" text-anchor="middle">reports</text>
-  <rect x="48" y="364" width="170.4" height="40" rx="20" fill="#c6f135"/>
-  <text x="133.2" y="389" class="m" font-size="14" font-weight="700" fill="#0b0f0c" text-anchor="middle">visit the site →</text>
+  <rect x="48" y="364" width="178.79999999999998" height="40" rx="20" fill="#c6f135"/>
+  <text x="137.39999999999998" y="389" class="m" font-size="14" font-weight="700" fill="#0b0f0c" text-anchor="middle">arenaapp.app.br →</text>
   <g>
     <rect x="556" y="48" width="400" height="344" rx="14" fill="#0e1311" stroke="#222c26"/>
     <path d="M556 92 H956" stroke="#222c26"/>
