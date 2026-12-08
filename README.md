@@ -21,10 +21,12 @@
 <br>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/arena-dark.svg">
-    <img alt="Arena App: SaaS for sports arenas. Bookings, courts and the bar tab in one place. Code is private." src="assets/arena-light.svg" width="100%">
-  </picture>
+  <a href="https://arenaapp.app.br">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/arena-dark.svg">
+      <img alt="Arena App: SaaS for sports arenas. Bookings, courts and the bar tab in one place. Code is private. Visit arenaapp.app.br" src="assets/arena-light.svg" width="100%">
+    </picture>
+  </a>
 </p>
 
 <h3 align="center">Other things I've built</h3>

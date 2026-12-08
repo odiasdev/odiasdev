@@ -16,7 +16,7 @@ const ARENA = {
   name: "Arena App",
   kicker: "SaaS for sports arenas",
   lines: ["Bookings, courts and the bar tab in one", "place, so the owner sees what is left", "at the end of the month."],
-  cta: "visit the site",
+  cta: "arenaapp.app.br",
 };
 // ---------------------------------------------------------------------------
 
@@ -117,13 +117,10 @@ function hero(t, d) {
     ${termSvg}
     <rect class="cur" x="${tx + 22}" y="${ty0 + 6 * 27 - 15}" width="9" height="18" fill="${t.accent}"/>
     <text x="${tx}" y="${ty0 + 6 * 27}" class="m" font-size="14" fill="${t.accentText}">$</text>
-  </g>
-  <g class="pulse"><circle cx="836" cy="322" r="5" fill="${t.accent}"/></g>
-  <text x="850" y="327" class="m" font-size="13" fill="${t.text}">open to internships</text>`;
-  return svg(W, H, `Lucas Dias, software engineering student at PUC Minas, building web and mobile apps, one project at a time. ${d.repoCount} public repos since February 2025. Open to internships.`,
+  </g>`;
+  return svg(W, H, `Lucas Dias, software engineering student at PUC Minas, building web and mobile apps, one project at a time. ${d.repoCount} public repos since February 2025.`,
     ["sans4", "sans6", "sans8", "mono4", "serif"], body,
-    termCss + `.cur{animation:bl 1.1s steps(1) 4.4s infinite both}@keyframes bl{0%{opacity:1}50%{opacity:0}}
-    .pulse{transform-origin:836px 322px;animation:pu 2s ease-in-out infinite}@keyframes pu{50%{opacity:.35;transform:scale(1.5)}}`);
+    termCss + `.cur{animation:bl 1.1s steps(1) 4.4s infinite both}@keyframes bl{0%{opacity:1}50%{opacity:0}}`);
 }
 
 // ============================================================== arena featured
