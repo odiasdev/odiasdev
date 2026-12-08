@@ -244,7 +244,7 @@ const SNAPSHOT = ["2025-02", 8, "2025-03", 3, "2025-04", 2, "2025-05", 3, "2025-
 const MILESTONES = [
   ["2025-02", "2025-03", "Kotlin basics", 0], ["2025-04", "2025-07", "Android · iOS · TypeScript", 1],
   ["2025-09", "2025-09", "first web app", 0], ["2026-08", "2026-08", "Python scraper", 1],
-  ["2026-09", "2026-11", "web @ PUC", 0], ["now", "now", "Arena App", 1, true],
+  ["2026-09", "2026-11", "web @ PUC", 0], ["2026-02", "now", "Arena App", 1, true],
 ];
 
 function timeline(t, d) {
@@ -267,9 +267,20 @@ function timeline(t, d) {
   }).join("");
   const years = months.map((k, i) => (k.endsWith("-01") || i === 0 ? `<text x="${x0 + i * step - 9}" y="${base + 22}" class="m" font-size="11" fill="${t.muted}">${k.slice(0, 4)}</text>` : "")).join("");
   const pos = (k) => (k === "now" ? months.length - 1 : months.indexOf(k));
+  let band = "";
   const ms = MILESTONES.map(([from, to, label, row, hot]) => {
     const a = pos(from), b = pos(to);
     if (a < 0 || b < 0) return "";
+    if (hot) {
+      // The product spans months: shade its stretch behind the bars instead of a bracket.
+      const xa = x0 + a * step - 16, xb = x0 + b * step + 16;
+      const [y, m] = from.split("-");
+      const since = new Date(Date.UTC(+y, +m - 1)).toLocaleString("en", { month: "short", timeZone: "UTC" }).toLowerCase();
+      band = `<rect x="${xa}" y="${base - 112}" width="${xb - xa}" height="${112 + 40}" rx="10" fill="${t.accent}" fill-opacity="${t.glow * 0.35}" stroke="${t.accent}" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+      <text x="${xb - 12}" y="${base - 90}" class="s" font-size="15" font-weight="800" fill="${t.accentText}" text-anchor="end">${esc(label)}</text>
+      <text x="${xb - 12}" y="${base - 72}" class="m" font-size="11" fill="${t.muted}" text-anchor="end">since ${since} ${y}</text>`;
+      return "";
+    }
     const xa = x0 + a * step - 9, xb = x0 + b * step + 9, mid = (xa + xb) / 2;
     const y = base + 52 + row * 34;
     const anchor = b === months.length - 1 ? "end" : a === 0 ? "start" : "middle";
@@ -285,7 +296,7 @@ function timeline(t, d) {
   <text x="48" y="58" class="m" font-size="12" fill="${t.accentText}" letter-spacing="2">HOW I GOT HERE</text>
   <text x="48" y="94" class="f" font-size="30" fill="${t.text}">${d.repoCount} repos, from a Kotlin calculator to a real product.</text>
   <path d="M${x0 - 16} ${base} H${x1 + 16}" stroke="${t.border}"/>
-  ${bars}${years}${ms}`;
+  ${band}${bars}${years}${ms}`;
   return svg(W, H, `Timeline: ${d.repoCount} public repositories since February 2025. ${MILESTONES.map((m) => `${m[0]} to ${m[1]}: ${m[2]}`).join("; ")}.`,
     ["sans8", "mono4", "serif"], body,
     `.bar{animation:gr .7s cubic-bezier(.2,.8,.2,1) both}@keyframes gr{from{transform:scaleY(0)}}`);
