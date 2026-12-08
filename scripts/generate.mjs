@@ -1,6 +1,6 @@
 // Draws every SVG in ../assets (light + dark) for the odiasdev profile README.
 //   node scripts/generate.mjs            live GitHub numbers (uses GITHUB_TOKEN when set)
-//   node scripts/generate.mjs --offline  no network: snapshot numbers, report card shows dashes
+//   node scripts/generate.mjs --offline  no network: snapshot repo numbers
 // Fonts are embedded (OFL, latin subsets from Fontsource) so the graphics look the same everywhere.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -313,7 +313,7 @@ function stack(t) {
   return svg(W, H, "Tech stack: React, Next.js, TypeScript, Tailwind; Kotlin, Swift, Flutter; Node.js, Python, PHP, MySQL; Git, Android Studio, Xcode", ["mono4"], body);
 }
 
-// ============================================================== weekly report card
+// ============================================================== GitHub data
 async function gh(path) {
   const headers = { Accept: "application/vnd.github+json", "User-Agent": "profile-readme-generator" };
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
@@ -330,7 +330,6 @@ async function collect() {
   const d = {
     start, end, nowMonth: end.toISOString().slice(0, 7), perMonth,
     repoCount: Object.values(perMonth).reduce((a, b) => a + b, 0),
-    commits: null, repos: null, days: null, prs: null, lang: null,
   };
   if (OFFLINE) return d;
   try {
@@ -339,86 +338,7 @@ async function collect() {
     for (const r of repos) { const k = r.created_at.slice(0, 7); d.perMonth[k] = (d.perMonth[k] ?? 0) + 1; }
     d.repoCount = repos.length;
   } catch (err) { console.warn("repo list unavailable, using snapshot:", err.message); }
-  // The contribution calendar also counts private work (when "Private contributions"
-  // is switched on in the profile settings), unlike the commit search.
-  try {
-    if (!process.env.GITHUB_TOKEN) throw new Error("GraphQL needs GITHUB_TOKEN");
-    const query = `query($login:String!,$from:DateTime!,$to:DateTime!){user(login:$login){contributionsCollection(from:$from,to:$to){
-      totalCommitContributions restrictedContributionsCount totalPullRequestContributions
-      commitContributionsByRepository(maxRepositories:20){repository{primaryLanguage{name}} contributions{totalCount}}
-      contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}`;
-    const res = await fetch("https://api.github.com/graphql", {
-      method: "POST",
-      headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, "Content-Type": "application/json", "User-Agent": "profile-readme-generator" },
-      body: JSON.stringify({ query, variables: { login: USER, from: start.toISOString(), to: end.toISOString() } }),
-    });
-    const json = await res.json();
-    const c = json.data?.user?.contributionsCollection;
-    if (!c) throw new Error(JSON.stringify(json.errors ?? res.status));
-    const days = c.contributionCalendar.weeks.flatMap((w) => w.contributionDays).filter((x) => x.contributionCount > 0);
-    const repos = c.commitContributionsByRepository;
-    d.commits = c.totalCommitContributions + c.restrictedContributionsCount;
-    d.prs = c.totalPullRequestContributions;
-    d.repos = repos.length + (c.restrictedContributionsCount > 0 ? 1 : 0);
-    d.reposLabel = c.restrictedContributionsCount > 0 ? `${repos.length} + private` : String(repos.length);
-    d.days = days.length;
-    const top = [...repos].sort((a, b) => b.contributions.totalCount - a.contributions.totalCount)[0];
-    d.lang = top?.repository.primaryLanguage?.name ?? null;
-  } catch (err) { console.warn("weekly stats unavailable:", err.message); }
   return d;
-}
-
-const grade = (v, steps) => (v == null ? "—" : v >= steps[0] ? "A" : v >= steps[1] ? "B" : v >= steps[2] ? "C" : v > 0 ? "D" : "F");
-
-function reportCard(t, s) {
-  const W = 460, H = 580;
-  const fmt = (dt) => dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "America/Sao_Paulo" });
-  const rows = [
-    ["Contributions", s.commits, grade(s.commits, [20, 10, 4])],
-    ["Repositories touched", s.reposLabel ?? s.repos, grade(s.repos, [4, 2, 1])],
-    ["Active days", s.days == null ? null : `${s.days}/7`, grade(s.days, [5, 3, 2])],
-    ["Pull requests", s.prs, grade(s.prs, [3, 2, 1])],
-  ];
-  const pts = { A: 4, B: 3, C: 2, D: 1, F: 0 };
-  const letters = rows.map((r) => r[2]).filter((g) => g !== "—");
-  const avg = letters.length ? letters.reduce((a, g) => a + pts[g], 0) / letters.length : null;
-  const final = avg == null ? "—" : ["F", "D", "C", "B", "A"][Math.round(avg)];
-  const verdict = avg == null ? "no data this week" : avg >= 3.5 ? "approved with honors" : avg >= 2 ? "approved" : "exam week";
-  const ink = t.pInk;
-  const rowSvg = rows.map(([label, value, g], i) => {
-    const y = 250 + i * 44;
-    return `<text x="40" y="${y}" class="m" font-size="14" fill="${ink}">${esc(label)}</text>
-      <text x="306" y="${y}" class="m" font-size="14" fill="${ink}" text-anchor="end">${esc(value ?? "—")}</text>
-      <text x="390" y="${y + 1}" class="f" font-size="30" fill="${g === "A" ? "#2f7d1a" : g === "—" ? t.pMuted : ink}" text-anchor="middle">${g}</text>
-      <path d="M40 ${y + 16} H420" stroke="${t.pRule}" stroke-dasharray="3 4"/>`;
-  }).join("");
-  const body = `
-  <defs><filter id="sh" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-opacity=".18"/></filter></defs>
-  <rect x="10" y="6" width="${W - 20}" height="${H - 20}" rx="4" fill="${t.paper}" filter="url(#sh)"/>
-  ${Array.from({ length: 13 }, (_, i) => `<circle cx="${30 + i * 33}" cy="20" r="4" fill="${t.pRule}"/>`).join("")}
-  <path d="M26 6 V${H - 14}" stroke="#e8a0a0" opacity=".45"/>
-  <text x="${W / 2}" y="64" class="m" font-size="11" fill="${t.pMuted}" text-anchor="middle" letter-spacing="3">PONTIFÍCIA UNIVERSIDADE CATÓLICA</text>
-  <text x="${W / 2}" y="100" class="s" font-size="28" font-weight="800" fill="${ink}" text-anchor="middle" letter-spacing="-.5">Weekly report card</text>
-  <text x="${W / 2}" y="126" class="f" font-size="20" fill="${t.pMuted}" text-anchor="middle">boletim semanal · github</text>
-  <path d="M40 146 H420" stroke="${ink}" stroke-width="1.5"/>
-  <text x="40" y="172" class="m" font-size="12" fill="${t.pMuted}">STUDENT</text><text x="420" y="172" class="m" font-size="12" fill="${ink}" text-anchor="end">Lucas Dias (@${USER})</text>
-  <text x="40" y="194" class="m" font-size="12" fill="${t.pMuted}">PERIOD</text><text x="420" y="194" class="m" font-size="12" fill="${ink}" text-anchor="end">${fmt(s.start)} – ${fmt(s.end)}</text>
-  <text x="40" y="222" class="m" font-size="11" fill="${t.pMuted}" letter-spacing="1">SUBJECT</text>
-  <text x="306" y="222" class="m" font-size="11" fill="${t.pMuted}" text-anchor="end" letter-spacing="1">SCORE</text>
-  <text x="390" y="222" class="m" font-size="11" fill="${t.pMuted}" text-anchor="middle" letter-spacing="1">GRADE</text>
-  ${rowSvg}
-  <text x="40" y="432" class="m" font-size="14" fill="${ink}">Language of the week</text>
-  <text x="420" y="432" class="m" font-size="14" fill="${ink}" text-anchor="end">${esc(s.lang ?? "—")}</text>
-  <path d="M40 452 H420" stroke="${ink}" stroke-width="1.5"/>
-  <text x="40" y="490" class="s" font-size="16" font-weight="800" fill="${ink}" letter-spacing="1">FINAL GRADE</text>
-  <text x="390" y="496" class="f" font-size="46" fill="${ink}" text-anchor="middle">${final}</text>
-  <g transform="rotate(-7 318 528)" opacity=".85">
-    <rect x="222" y="508" width="${monoW(verdict, 13) + 30}" height="38" rx="6" fill="none" stroke="${t.stamp}" stroke-width="2.5"/>
-    <text x="${222 + (monoW(verdict, 13) + 30) / 2}" y="532" class="m" font-size="13" font-weight="700" fill="${t.stamp}" text-anchor="middle">${esc(verdict.toUpperCase())}</text>
-  </g>
-  <text x="40" y="540" class="m" font-size="10" fill="${t.pMuted}">updated ${s.end.toISOString().slice(0, 10)}</text>`;
-  return svg(W, H, `This week on GitHub as a report card: ${rows.map((r) => `${r[0]} ${r[1] ?? "no data"}`).join(", ")}. Final grade ${final}.`,
-    ["sans8", "mono4", "mono7", "serif"], body);
 }
 
 // ============================================================== write
@@ -430,9 +350,8 @@ for (const [mode, t] of Object.entries(THEMES)) {
     [`arena-${mode}.svg`]: arena(t),
     [`timeline-${mode}.svg`]: timeline(t, data),
     [`stack-${mode}.svg`]: stack(t),
-    [`report-${mode}.svg`]: reportCard(t, data),
     ...Object.fromEntries(PROJECTS.map((p) => [`tile-${p.id}-${mode}.svg`, tile(t, p)])),
   };
   for (const [name, content] of Object.entries(files)) writeFileSync(join(OUT, name), content);
 }
-console.log(`wrote assets to ${OUT} · ${data.repoCount} repos · commits this week: ${data.commits ?? "no data"}`);
+console.log(`wrote assets to ${OUT} · ${data.repoCount} repos`);

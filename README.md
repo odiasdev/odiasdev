@@ -56,13 +56,4 @@
   </picture>
 </p>
 
-<h3 align="center">This week's report card</h3>
-
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/report-dark.svg">
-    <img alt="This week on GitHub as a PUC Minas report card" src="assets/report-light.svg" width="440">
-  </picture>
-</p>
-
 <p align="center"><sub>Belo Horizonte, MG &nbsp;·&nbsp; Engenharia de Software, PUC Minas &nbsp;·&nbsp; every graphic here is an SVG drawn by <a href="scripts/generate.mjs">one Node script</a>, refreshed daily</sub></p>
