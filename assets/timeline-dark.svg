@@ -4,39 +4,40 @@
   <text x="48" y="58" class="m" font-size="12" fill="#c6f135" letter-spacing="2">HOW I GOT HERE</text>
   <text x="48" y="94" class="f" font-size="30" fill="#edf3ef">30 repos, from a Kotlin calculator to a real product.</text>
   <path d="M40 232 H960" stroke="#222c26"/>
-  <rect x="524.3636363636364" y="120" width="435.63636363636374" height="152" rx="10" fill="#c6f135" fill-opacity="0.077" stroke="#c6f135" stroke-opacity="0.55" stroke-dasharray="4 4"/>
-      <text x="948.0000000000001" y="142" class="s" font-size="15" font-weight="800" fill="#c6f135" text-anchor="end">Arena App</text>
-      <text x="948.0000000000001" y="160" class="m" font-size="11" fill="#8d9a92" text-anchor="end">since feb 2026</text><rect class="bar" style="animation-delay:0.00s;transform-origin:0 232px" x="47" y="142" width="18" height="90" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="56" y="134" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">8</text><rect class="bar" style="animation-delay:0.03s;transform-origin:0 232px" x="87.36363636363637" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="96.36363636363637" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.06s;transform-origin:0 232px" x="127.72727272727275" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="136.72727272727275" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.09s;transform-origin:0 232px" x="168.0909090909091" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="177.0909090909091" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.12s;transform-origin:0 232px" x="208.45454545454547" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="217.45454545454547" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.15s;transform-origin:0 232px" x="248.81818181818187" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="257.81818181818187" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.18s;transform-origin:0 232px" x="289.1818181818182" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.21s;transform-origin:0 232px" x="329.54545454545456" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="338.54545454545456" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.24s;transform-origin:0 232px" x="369.90909090909093" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.27s;transform-origin:0 232px" x="410.2727272727273" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.30s;transform-origin:0 232px" x="450.6363636363637" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.33s;transform-origin:0 232px" x="491.00000000000006" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.36s;transform-origin:0 232px" x="531.3636363636364" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.39s;transform-origin:0 232px" x="571.7272727272727" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.42s;transform-origin:0 232px" x="612.0909090909091" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.45s;transform-origin:0 232px" x="652.4545454545455" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="661.4545454545455" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.48s;transform-origin:0 232px" x="692.8181818181819" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.51s;transform-origin:0 232px" x="733.1818181818182" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.54s;transform-origin:0 232px" x="773.5454545454546" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="782.5454545454546" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.57s;transform-origin:0 232px" x="813.909090909091" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="822.909090909091" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.60s;transform-origin:0 232px" x="854.2727272727274" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <rect class="bar" style="animation-delay:0.63s;transform-origin:0 232px" x="894.6363636363637" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
-      <text x="903.6363636363637" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.66s;transform-origin:0 232px" x="935.0000000000001" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
-      <text x="47" y="254" class="m" font-size="11" fill="#8d9a92">2025</text><text x="491.00000000000006" y="254" class="m" font-size="11" fill="#8d9a92">2026</text><path d="M47 264 V269 H105.36363636363637 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
-      <path d="M76.18181818181819 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
-      <text x="47" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="start">Kotlin basics</text><path d="M127.72727272727275 264 V269 H266.81818181818187 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
-      <path d="M197.2727272727273 269 V304" stroke="#222c26" stroke-dasharray="2 3"/>
-      <text x="197.2727272727273" y="318" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">Android · iOS · TypeScript</text><path d="M329.54545454545456 264 V269 H347.54545454545456 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
-      <path d="M338.54545454545456 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
-      <text x="338.54545454545456" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">first web app</text><path d="M773.5454545454546 264 V269 H791.5454545454546 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
-      <path d="M782.5454545454546 269 V304" stroke="#222c26" stroke-dasharray="2 3"/>
-      <text x="782.5454545454546" y="318" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">Python scraper</text><path d="M813.909090909091 264 V269 H912.6363636363637 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
-      <path d="M863.2727272727274 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
-      <text x="863.2727272727274" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">web @ PUC</text></svg>
+  <rect x="503.304347826087" y="120" width="456.695652173913" height="152" rx="10" fill="#c6f135" fill-opacity="0.077" stroke="#c6f135" stroke-opacity="0.55" stroke-dasharray="4 4"/>
+      <text x="948" y="142" class="s" font-size="15" font-weight="800" fill="#c6f135" text-anchor="end">Arena App</text>
+      <text x="948" y="160" class="m" font-size="11" fill="#8d9a92" text-anchor="end">since feb 2026</text><rect class="bar" style="animation-delay:0.00s;transform-origin:0 232px" x="47" y="142" width="18" height="90" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="56" y="134" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">8</text><rect class="bar" style="animation-delay:0.03s;transform-origin:0 232px" x="85.6086956521739" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="94.6086956521739" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.06s;transform-origin:0 232px" x="124.21739130434781" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="133.2173913043478" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.09s;transform-origin:0 232px" x="162.82608695652175" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="171.82608695652175" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.12s;transform-origin:0 232px" x="201.43478260869566" y="192" width="18" height="40" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="210.43478260869566" y="184" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">3</text><rect class="bar" style="animation-delay:0.15s;transform-origin:0 232px" x="240.04347826086956" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="249.04347826086956" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.18s;transform-origin:0 232px" x="278.6521739130435" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.21s;transform-origin:0 232px" x="317.2608695652174" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="326.2608695652174" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.24s;transform-origin:0 232px" x="355.8695652173913" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.27s;transform-origin:0 232px" x="394.47826086956525" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.30s;transform-origin:0 232px" x="433.0869565217391" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.33s;transform-origin:0 232px" x="471.69565217391306" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.36s;transform-origin:0 232px" x="510.304347826087" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.39s;transform-origin:0 232px" x="548.9130434782609" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.42s;transform-origin:0 232px" x="587.5217391304348" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.45s;transform-origin:0 232px" x="626.1304347826087" y="212" width="18" height="20" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="635.1304347826087" y="204" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">1</text><rect class="bar" style="animation-delay:0.48s;transform-origin:0 232px" x="664.7391304347826" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.51s;transform-origin:0 232px" x="703.3478260869565" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.54s;transform-origin:0 232px" x="741.9565217391305" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="750.9565217391305" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.57s;transform-origin:0 232px" x="780.5652173913044" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="789.5652173913044" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.60s;transform-origin:0 232px" x="819.1739130434783" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.63s;transform-origin:0 232px" x="857.7826086956522" y="202" width="18" height="30" rx="4" fill="#c6f135" opacity="0.9"/>
+      <text x="866.7826086956522" y="194" class="m" font-size="11" fill="#8d9a92" text-anchor="middle">2</text><rect class="bar" style="animation-delay:0.66s;transform-origin:0 232px" x="896.3913043478261" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <rect class="bar" style="animation-delay:0.69s;transform-origin:0 232px" x="935" y="229" width="18" height="3" rx="4" fill="#222c26" opacity="1"/>
+      <text x="47" y="254" class="m" font-size="11" fill="#8d9a92">2025</text><text x="471.69565217391306" y="254" class="m" font-size="11" fill="#8d9a92">2026</text><text x="935" y="254" class="m" font-size="11" fill="#8d9a92">2027</text><path d="M47 264 V269 H103.6086956521739 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
+      <path d="M75.30434782608695 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
+      <text x="47" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="start">Kotlin basics</text><path d="M124.21739130434781 264 V269 H258.04347826086956 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
+      <path d="M191.1304347826087 269 V304" stroke="#222c26" stroke-dasharray="2 3"/>
+      <text x="191.1304347826087" y="318" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">Android · iOS · TypeScript</text><path d="M317.2608695652174 264 V269 H335.2608695652174 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
+      <path d="M326.2608695652174 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
+      <text x="326.2608695652174" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">first web app</text><path d="M741.9565217391305 264 V269 H759.9565217391305 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
+      <path d="M750.9565217391305 269 V304" stroke="#222c26" stroke-dasharray="2 3"/>
+      <text x="750.9565217391305" y="318" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">Python scraper</text><path d="M780.5652173913044 264 V269 H875.7826086956522 V264" fill="none" stroke="#8d9a92" stroke-width="1.5"/>
+      <path d="M828.1739130434783 269 V270" stroke="#222c26" stroke-dasharray="2 3"/>
+      <text x="828.1739130434783" y="284" class="m" font-size="12" font-weight="400" fill="#edf3ef" text-anchor="middle">web @ PUC</text></svg>
